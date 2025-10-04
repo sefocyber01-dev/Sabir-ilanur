@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabır ♥ İlanur Aşk Sayacı 💖</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            overflow-y: auto; /* Kaydırma aktif */
+            background: linear-gradient(135deg, #ff1999, #8a21c9, #ff6089);
+            min-height: 100vh;
+            animation: bgPulse 10s infinite alternate;
+        }
+        @keyframes bgPulse {
+            0% { background: linear-gradient(135deg, #ff5093, #8a2be2, #ff69b4); }
+            50% { background: linear-gradient(135deg, #ff69b4, #8a2be2, #ff1493); }
+            100% { background: linear-gradient(135deg, #ff1493, #8a2be2, #ff69b4); }
+        }
+        h1 {
+            color: #fff;
+            font-size: 3.5em;
+            text-shadow: 0 0 15px #ff69b4, 0 0 30px #ff1493;
+            margin-bottom: 10px;
+            animation: glow 2s infinite alternate;
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff1493; }
+            to { text-shadow: 0 0 20px #ff69b4, 0 0 40px #ff1493; }
+        }
+        .counter {
+            font-size: 2.5em;
+            color: #fff300;
+            text-shadow: 0 0 10px #fff700, 0 0 20px #fff;
+            line-height: 1.5;
+            padding: 20px;
+            background: rgba(255, 20, 147, 0.3);
+            border-radius: 15px;
+            display: inline-block;
+            animation: bounce 1.5s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        .text {
+            font-size: 1.2em;
+            color: #fff;
+            margin-top: 20px;
+            line-height: 1.6;
+            text-shadow: 0 0 5px #ff29b4;
+            max-width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+            background: rgba(138, 43, 226, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .heart {
+            position: absolute;
+            font-size: 1.2em to 2em;
+            color: #ff69b4;
+            opacity: 0.8;
+            animation: floatHeart 6s infinite, changeSize 4s infinite;
+        }
+        @keyframes floatHeart {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0.8; }
+            50% { transform: translateY(50vh) rotate(45deg); opacity: 0.5; }
+            100% { transform: translateY(0) rotate(0deg); opacity: 0; }
+        }
+        @keyframes changeSize {
+            0% { font-size: 1.2em; }
+            50% { font-size: 2em; }
+            100% { font-size: 1.2em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts"></div>
+    <h1>Sabır ♥ İlanur</h1>
+    <div class="counter" id="counter"></div>
+    <div class="text">
+        "Seninle geçen her an hayatın en güzel anlamı oluyor benim için. Gözlerinin işığında kabolmak,sesinde huzuru bulmak,varlığında tamamlanmak... İşte bunlar beni hayata bağlayan en güçlü  hisler. Seninle her gün yeniden doğuyor, her gülüşünde ruhumu dinlendiriyorum. Aşkımız zamanın ötesine bir yokculuk gibi ne geçmişin pişmanlıkları ne de geleceğin belirsizlikleri hiç bir şey sevgimizin önüne geçemez. Sen benim en güzel hikayemsin ve bu hikayeyi sonsuza dek seninle yaşamak istiyorum...."
+    </div>
+
+    <script>
+        function createHearts() {
+            const heartsContainer = document.querySelector('.hearts');
+            for (let i = 0; i < 30; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = ['💖', '💗', '💕', '💞'][Math.floor(Math.random() * 4)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDelay = Math.random() * 6 + 's';
+                heartsContainer.appendChild(heart);
+            }
+        }
+
+        function updateCounter() {
+            const startDate = new Date('2025-09-20T00:00:00+03:00'); // 20 Eylül 2025
+            const now = new Date();
+            const diff = now - startDate;
+
+            if (diff < 0) {
+                document.getElementById('counter').innerHTML = "Henüz zaman başlamadı! 😅";
+                setTimeout(updateCounter, 1000);
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('counter').innerHTML = `
+                ${days} Gün<br>
+                ${hours} Saat<br>
+                ${minutes} Dakika<br>
+                ${seconds} Saniye<br>
+                💞 Sabır & İlanur 💞
+            `;
+
+            setTimeout(updateCounter, 1000);
+        }
+
+        createHearts();
+        updateCounter();
+    </script>
+</body>
+</html>
